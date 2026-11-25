@@ -121,7 +121,7 @@ export default function Home() {
             <div className="mb-4 flex flex-wrap items-end justify-between gap-5">
               <div className="min-w-0 flex-1">
                 <div className="mb-2 text-[11px] font-extrabold tracking-[.11em] text-navy">
-                  CENSUS 2027
+                  ORGI CENSUS 2027
                 </div>
                 <AnnouncementTicker />
                 <h2 className="font-serif text-[23px] font-semibold tracking-[-.015em] text-navy sm:text-[29px]">

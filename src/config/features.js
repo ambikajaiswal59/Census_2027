@@ -14,4 +14,4 @@ export const CONTENT_PROTECTION = true;
 // Developer tools (F12, Ctrl+Shift+I / J / C). Allowed while you run `npm run dev`
 // so you can test, and blocked automatically in the published build (`npm run build`).
 // Set to true to allow them in the published site too (not recommended).
-export const ALLOW_DEVTOOLS =import.meta.env.DEV;
+export const ALLOW_DEVTOOLS = import.meta.env.DEV;

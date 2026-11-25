@@ -269,7 +269,7 @@ export default function Header({ onScrollToCensus, onScrollToDirectory }) {
               }`}
             >
               <div
-                className={`whitespace-nowrap text-[18px] font-extrabold tracking-[0.15rem] max-[400px]:text-[15px] max-[400px]:tracking-[0.05rem] text-[#e4c411] sm:-mb-2 sm:-mt-2 sm:text-[25px] md:max-lg:text-[20px] ${
+                className={`whitespace-nowrap text-[18px] font-extrabold tracking-[0.15rem] max-[400px]:text-[15px] max-[400px]:tracking-[0.05rem] text-[#F2C078] sm:-mb-2 sm:-mt-2 sm:text-[25px] md:max-lg:text-[20px] ${
                   showCensusYear
                     ? "leading-none sm:leading-normal"
                     : "-mb-2 -mt-2"
@@ -279,7 +279,7 @@ export default function Header({ onScrollToCensus, onScrollToDirectory }) {
               </div>
 
               <div
-                className={`whitespace-nowrap text-[13px] tracking-[0.12rem] max-[400px]:text-[10px] max-[400px]:tracking-[0.03rem] text-[#e4c411] sm:text-[14px] md:max-lg:text-[12px] ${
+                className={`whitespace-nowrap text-[13px] tracking-[0.12rem] max-[400px]:text-[10px] max-[400px]:tracking-[0.03rem] text-[#F2C078] sm:text-[14px] md:max-lg:text-[12px] ${
                   showCensusYear ? "leading-none sm:leading-normal" : ""
                 }`}
               >
