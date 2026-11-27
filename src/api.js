@@ -22,8 +22,11 @@ function toQuery(params = {}) {
 }
 
 // One place for the request, the error message and the JSON reading.
-async function request(path, { params, signal, headers, ...options } = {}) {
-  const res = await fetch(`${BASE_URL}${path}${toQuery(params)}`, {
+async function request(
+  path,
+  { params, signal, headers, baseUrl = BASE_URL, ...options } = {},
+) {
+  const res = await fetch(`${baseUrl}${path}${toQuery(params)}`, {
     ...options,
     signal,
     // Only requests with a body need Content-Type (keeps GET requests simple).
@@ -94,6 +97,26 @@ export const searchDirectory = ({ level, query, sort } = {}, signal) =>
 // -> { count, data: [{ id, serial_number, title, link, created_at }] }
 export const getAnnouncements = (signal) =>
   request("/censusapi/api/announcements", { signal });
+
+// ───────────── Classes & colours (legend) ─────────────
+
+// The class / colour backend runs on the TL's machine. When the real address or path
+// is known, change ONLY these two lines (or set VITE_CLASSES_API_URL in .env):
+const CLASSES_BASE_URL = (
+  import.meta.env.VITE_CLASSES_API_URL || "http://192.168.1.28:6999"
+).replace(/\/+$/, "");
+const CLASSES_PATH = "/classes"; // <- TODO: replace with the exact path from the TL
+
+// POST <CLASSES_BASE_URL><CLASSES_PATH>
+// body: { column, classes, palette }   (fields can be renamed in useClassConfig.js)
+// -> the backend's class / colour object (see normalizeClassConfig in useClassConfig.js)
+export const getClassConfig = (body, signal) =>
+  request(CLASSES_PATH, {
+    baseUrl: CLASSES_BASE_URL,
+    method: "POST",
+    body: JSON.stringify(body),
+    signal,
+  });
 
 // True when a backend address is configured (used to fall back to dummy data).
 export const hasBackend = Boolean(BASE_URL);

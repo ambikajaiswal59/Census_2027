@@ -2,7 +2,16 @@ import Button from "./Button.jsx";
 import StatCard from "./StatCard.jsx";
 import { fmt } from "../utils.js";
 import useCountUp from "../hooks/useCountUp.js";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import VideoModal from "./VideoModal.jsx";
+import {
+  SHOW_EXPLORE_DIRECTORY,
+  SHOW_CENSUS_VIDEO_BUTTON,
+} from "../config/features.js";
+
+// The Census 2011 Forerunner video (the contact details shown when it ends are in
+// VideoModal.jsx).
+const CENSUS_VIDEO_ID = "CVQYMdmxxYs"; // youtu.be/CVQYMdmxxYs
 
 const HERO_STATS = [
   { icon: "ti-flag", key: "states_uts", label: "States & UTs" },
@@ -16,7 +25,7 @@ const HERO_STATS = [
 ];
 
 export default function Hero({ onScrollToCensus, onScrollToDirectory, stats }) {
-  const navigate = useNavigate();
+  const [videoOpen, setVideoOpen] = useState(false);
 
   const villageCount = useCountUp(fmt(stats?.villages), {
     duration: 1400,
@@ -52,39 +61,67 @@ export default function Hero({ onScrollToCensus, onScrollToDirectory, stats }) {
             </p>
 
             {/* Explore Directory button */}
-            <div className="mt-[25px] flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href="#directory"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onScrollToDirectory();
-                }}
-                className="group box-border flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#0F2A4A] px-8 text-sm font-bold text-[#F2C078] shadow-md shadow-[#0F2A4A]/15 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#16385E] hover:shadow-lg hover:shadow-[#0F2A4A]/25 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] sm:w-[270px] sm:px-6 sm:text-base"
-              >
-                <i className="ti ti-compass text-medium" />
-                <span>Explore Directory</span>
-                <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
-              {/* Clickable Census 2011 Forerunner logo: right next to the button, same height */}
+            <div
+              className={`mt-[25px] flex flex-wrap items-center gap-2.5 ${
+                SHOW_EXPLORE_DIRECTORY ? "" : "justify-center"
+              }`}
+            >
+              {SHOW_EXPLORE_DIRECTORY && (
+                <a
+                  href="#directory"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onScrollToDirectory();
+                  }}
+                  className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0F2A4A] px-8 py-3.5 text-sm font-bold text-[#F2C078] shadow-md shadow-[#0F2A4A]/15 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#16385E] hover:shadow-lg hover:shadow-[#0F2A4A]/25 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] sm:w-[270px] sm:px-6 sm:text-base"
+                >
+                  <i className="ti ti-compass text-medium" />
+                  <span>Explore Directory</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
+                </a>
+              )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  // Short pause so the press animation is seen before the page changes
-                  setTimeout(() => navigate("/population-dashboard"), 250);
-                }}
-                aria-label="Explore Census directory"
-                title="Explore Census Directory"
-                className="group box-border flex h-[52px] w-full flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#0F2A4A] p-0 shadow-md shadow-[#0F2A4A]/15 outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#16385E] hover:shadow-lg hover:shadow-[#0F2A4A]/25 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:outline-none focus-visible:ring-0 [-webkit-tap-highlight-color:transparent] sm:w-[270px]"
-              >
-                <img
-                  src="/images/census-2011.jpeg"
-                  alt="Census 2011 Forerunner"
-                  className="block h-full w-full object-fill"
-                />
-              </button>
+              {/* Census 2011 Forerunner: opens the video in a pop-up window.
+                  Two soft rings pulse outward from the button, one after the other. */}
+              {SHOW_CENSUS_VIDEO_BUTTON && (
+                <div className="relative my-3 h-[52px] w-full max-w-[350px] flex-shrink-0">
+                  <style>{`
+                  @keyframes censusPulse {
+                    0%   { box-shadow: 0 0 0 0 rgba(214, 150, 52, .95); }
+                    70%  { box-shadow: 0 0 0 24px rgba(214, 150, 52, 0); }
+                    100% { box-shadow: 0 0 0 24px rgba(214, 150, 52, 0); }
+                  }
+                  .census-pulse { animation: censusPulse 3.2s ease-out infinite; }
+                  .census-pulse-late { animation-delay: 1.6s; }
+                  @media (prefers-reduced-motion: reduce) { .census-pulse { animation: none; } }
+                `}</style>
+
+                  <span
+                    aria-hidden="true"
+                    className="census-pulse pointer-events-none absolute inset-0 rounded-full"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="census-pulse census-pulse-late pointer-events-none absolute inset-0 rounded-full"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setVideoOpen(true)}
+                    aria-label="Watch the Census 2011 Forerunner video"
+                    title="Watch the Census 2011 Forerunner video"
+                    className="group relative inline-flex h-full w-full cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#0F2A4A] shadow-md shadow-[#0F2A4A]/15 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#16385E] hover:shadow-lg hover:shadow-[#0F2A4A]/25 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]"
+                  >
+                    <img
+                      src="/images/census-2011.jpeg"
+                      alt="Census 2011 Forerunner"
+                      className="h-full w-full object-fill transition-[filter] duration-300 ease-out group-hover:brightness-125 group-active:brightness-90"
+                    />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -140,15 +177,26 @@ export default function Hero({ onScrollToCensus, onScrollToDirectory, stats }) {
             </div>
 
             {/* Source information */}
-            <div className="mt-auto flex flex-wrap justify-between gap-2.5 pt-2.5 text-[10px] text-[#7A8492]">
-              <span>
-                <strong className="text-[#475467]">Source</strong> Local
-                Government Directory
-              </span>
+            <div className="px-1 py-3 text-xs leading-relaxed hover:underline">
+              <a
+                href="https://lgdirectory.gov.in/"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Source: <b>Local Government Directory</b>
+              </a>
             </div>
           </div>
         </div>
       </div>
+
+      {SHOW_CENSUS_VIDEO_BUTTON && (
+        <VideoModal
+          open={videoOpen}
+          onClose={() => setVideoOpen(false)}
+          videoId={CENSUS_VIDEO_ID}
+        />
+      )}
     </section>
   );
 }

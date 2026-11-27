@@ -11,18 +11,20 @@ import "ol/ol.css";
 //
 // For now the map is ONE layer: the coloured tiles painted by the backend tile
 // server. The old browser-drawn layers (state / district shapes, borders, picked-area
+
 // outline and names) are removed, so there is no hover, click-to-select or names on
 // the map yet. The zoom, reset and fullscreen buttons still work.
 
 // Address of the tile server. Put VITE_TILE_URL in .env to change it without editing
 // this file (for example VITE_TILE_URL=http://192.168.1.28:6999).
+
 const TILE_BASE_URL =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_TILE_URL) ||
   "http://192.168.1.28:6999";
 
 // Hard coded for now (TL): always the same column and table, whichever parameter or
 // level is chosen on the page.
-const TILE_URL = `${TILE_BASE_URL}/tiles/{z}/{x}/{y}.png?column=total_population&table=states`;
+const TILE_URL = `${TILE_BASE_URL}/tiles/{z}/{x}/{y}.png?column=total_population&table=districts`;
 
 // India, in lon / lat, used to frame the first view and the reset button.
 const INDIA_EXTENT_LONLAT = [68.1, 6.5, 97.5, 37.3];
