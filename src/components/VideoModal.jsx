@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import SubscribeForm from "./SubscribeForm.jsx";
 
 // ─────────────────────────────────────────────────────────────
 // Pop-up window that plays a YouTube video. When the video ends, the same window
@@ -43,8 +44,9 @@ function loadYouTubeApi() {
   return youtubeApiPromise;
 }
 
-export default function VideoModal({ open, onClose, videoId }) {
+export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
   const hostRef = useRef(null);
+  const [showForm, setShowForm] = useState(false); // subscribe form on the end screen
   const playerRef = useRef(null);
   const [ended, setEnded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -56,6 +58,7 @@ export default function VideoModal({ open, onClose, videoId }) {
     if (open) {
       setEnded(false);
       setFailed(false);
+      setShowForm(false);
       setPlayKey((k) => k + 1);
     }
   }, [open]);
@@ -158,7 +161,12 @@ export default function VideoModal({ open, onClose, videoId }) {
         <div className="relative aspect-video w-full bg-black">
           {ended ? (
             // After the video: the contact details, with a way to watch again
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-white p-4 text-center sm:gap-4">
+            <div className="absolute inset-0 overflow-y-auto bg-white p-3 text-center sm:p-4">
+              <div className="mx-auto flex min-h-full w-full flex-col items-center justify-center gap-3 sm:gap-4">
+              {showForm ? (
+                <SubscribeForm onBack={() => setShowForm(false)} onSubmit={onSubscribe} />
+              ) : (
+              <>
               <h3 className="max-w-[90%] text-[15px] font-extrabold leading-snug text-[#0F2A4A] sm:text-xl">
                 {END_HEADING}
               </h3>
@@ -194,6 +202,18 @@ export default function VideoModal({ open, onClose, videoId }) {
                 <i className="ti ti-player-play" />
                 Watch again
               </button>
+
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#0F2A4A] bg-white px-5 py-2 text-sm font-bold text-[#0F2A4A] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EEF2F8] active:translate-y-0 active:scale-[0.98]"
+              >
+                <i className="ti ti-mail" />
+                Subscribe
+              </button>
+              </>
+              )}
+              </div>
             </div>
           ) : failed ? (
             <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-white">

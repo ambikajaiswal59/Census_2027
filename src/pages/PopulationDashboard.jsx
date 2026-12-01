@@ -6,6 +6,7 @@ import MapCard from "../components/dashboard/MapCard.jsx";
 import LegendCard from "../components/dashboard/LegendCard.jsx";
 import DataTableCard from "../components/dashboard/DataTableCard.jsx";
 import useContentProtection from "../hooks/useContentProtection.js";
+import useClassConfig from "../hooks/useClassConfig.js";
 
 import {
   levelOptions,
@@ -38,6 +39,9 @@ const looseKey = (value) =>
     .toLowerCase()
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]/g, "");
+
+// The only column the class-break backend supports for now (POST get_class_breaks).
+const API_BREAKS_COLUMN = "total_population";
 
 // Field the map and legend read when an uploaded dataset is the active choice.
 const UPLOAD_VALUE_KEY = "__upload";
@@ -74,6 +78,18 @@ export default function PopulationDashboard() {
   // Legend classification: 5 classes by default, or 3.
   const [classCount, setClassCount] = useState(DEFAULT_CLASSIFICATION);
   const [rampId, setRampId] = useState(DEFAULT_RAMP_ID);
+
+  // Class cut-offs from the backend. Only for the Population column at State / UT
+  // level; every other choice keeps using the page's own ranges. `apiRanges` is
+  // null until the backend answers (or if it fails), and then the page's own
+  // ranges are used, so the dashboard never breaks.
+  const { ranges: apiRanges } = useClassConfig({
+    table: "states",
+    column: API_BREAKS_COLUMN,
+    classCount,
+    rampId,
+    enabled: activeParam === API_BREAKS_COLUMN && level === levelOptions[0],
+  });
 
   const stateData = getStateData();
   const districtData = getDistrictData();
@@ -223,7 +239,7 @@ export default function PopulationDashboard() {
 
   // Legend / map classes follow the values of the selected field, so colours
   // change with the Parameter and with State / UT vs District.
-  const ranges = uploadedColumn
+  const localRanges = uploadedColumn
     ? getCustomRanges(
         mapRows.map((row) => row[UPLOAD_VALUE_KEY]),
         classCount,
@@ -234,6 +250,9 @@ export default function PopulationDashboard() {
         classCount,
         rampId,
       );
+
+  // The legend and the map both read `ranges`, so they always agree.
+  const ranges = apiRanges ?? localRanges;
 
   const visibleRangeIds = ranges.map((range) => range.id);
 

@@ -98,23 +98,27 @@ export const searchDirectory = ({ level, query, sort } = {}, signal) =>
 export const getAnnouncements = (signal) =>
   request("/censusapi/api/announcements", { signal });
 
-// ───────────── Classes & colours (legend) ─────────────
+// ───────────── Class breaks (classes & colours) ─────────────
 
-// The class / colour backend runs on the TL's machine. When the real address or path
-// is known, change ONLY these two lines (or set VITE_CLASSES_API_URL in .env):
+// The class-break backend runs on the TL's machine (python: api_get_class_breaks).
+// When the real address or path is known, change ONLY these two lines (or set
+// VITE_CLASSES_API_URL in .env):
 const CLASSES_BASE_URL = (
   import.meta.env.VITE_CLASSES_API_URL || "http://192.168.1.28:6999"
 ).replace(/\/+$/, "");
-const CLASSES_PATH = "/classes"; // <- TODO: replace with the exact path from the TL
+const CLASSES_PATH = "/get_class_breaks"; // <- TODO: confirm the exact path with the TL
 
 // POST <CLASSES_BASE_URL><CLASSES_PATH>
-// body: { column, classes, palette }   (fields can be renamed in useClassConfig.js)
-// -> the backend's class / colour object (see normalizeClassConfig in useClassConfig.js)
-export const getClassConfig = (body, signal) =>
+// body: { classes: 5, column: "total_population", table: "states" }
+// -> the break values for that column (shape handled by normalizeClassConfig)
+export const getClassBreaks = (
+  { classes = 5, column = "total_population", table = "states" } = {},
+  signal,
+) =>
   request(CLASSES_PATH, {
     baseUrl: CLASSES_BASE_URL,
     method: "POST",
-    body: JSON.stringify(body),
+    body: JSON.stringify({ classes, column, table }),
     signal,
   });
 

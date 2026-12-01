@@ -178,7 +178,7 @@ export default function Home() {
         </section>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
 
       <PhaseModal activeItem={activeItem} onClose={() => setActiveItem(null)} />
     </>

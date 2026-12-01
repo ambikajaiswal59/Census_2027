@@ -360,6 +360,47 @@ export function getCustomRanges(
   });
 }
 
+// Classification ranges built from cut-offs the backend calculated
+// (POST get_class_breaks, see hooks/useClassConfig.js). `breaks` holds the inner
+// cut-offs, e.g. [a, b, c, d] for 5 classes. The result has the same shape as the
+// other range builders, so the legend and the map both use it as it is.
+export function getRangesFromBreaks(
+  breaks,
+  count = DEFAULT_CLASSIFICATION,
+  rampId = DEFAULT_RAMP_ID,
+) {
+  const cuts = (breaks || [])
+    .map(Number)
+    .filter((value) => Number.isFinite(value))
+    .sort((a, b) => a - b);
+
+  // Expected: count - 1 cut-offs. Anything else: let the caller use its own ranges.
+  if (cuts.length !== count - 1) return null;
+
+  const ramp = COLOR_RAMPS.find((item) => item.id === rampId) || COLOR_RAMPS[0];
+  const colors =
+    count === 3
+      ? [ramp.colors[0], ramp.colors[2], ramp.colors[4]]
+      : ramp.colors;
+
+  return [0, ...cuts].map((min, index) => {
+    const max = cuts[index] ?? Infinity;
+
+    return {
+      id: `api${count}-${index + 1}`,
+      label:
+        index === 0
+          ? `< ${formatIN(max)}`
+          : max === Infinity
+            ? `> ${formatIN(min)}`
+            : `${formatIN(min)} – ${formatIN(max)}`,
+      min,
+      max,
+      color: colors[index],
+    };
+  });
+}
+
 // Find the matching range for a numeric value.
 export function getRangeForValue(value, ranges = populationRanges) {
   if (

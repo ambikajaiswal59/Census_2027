@@ -330,9 +330,9 @@ export default function Header({ onScrollToCensus, onScrollToDirectory }) {
               className="
             whitespace-nowrap
             rounded-lg
-            border border-[#F2C078]
+            border border-[#e4c411]
             px-3 py-1.5 max-[400px]:px-2 max-[400px]:py-1 max-[400px]:text-[11px]
-            text-[12px] font-semibold text-[#F2C078]
+            text-[12px] font-semibold text-[#e4c411]
             transition-all duration-200 ease-in-out
 
             hover:bg-gradient-to-r

@@ -1,5 +1,17 @@
 export const sourceData = [
   {
+    title: "OBC groups to boycott census until changes made to caste count method",
+    source: "The Hindu",
+    date: "29 November, 2026",
+    icon: "ti-building-bank",
+    summary:
+      "Census 2027 Phase II (population enumeration) is likely to begin in Delhi on January 10, with self-enumeration first and door-to-door visits by enumerators after that. Officials say the dates are still tentative.",
+    points: [
+      "OBC associations across India have decided to boycott the ongoing Census 2027 until the government changes how it counts caste. At a rally of thousands at Ramlila Maidan in New Delhi on Saturday, organised by the All India Caste Census Coordination Committee, they objected to the open-column caste method, which they say will create data chaos. They also want a dedicated OBC column, a drop-down list of all castes, a separate count for nomadic and denotified tribes, and removal of the no casteand do not wish to disclose options. They say they will keep boycotting until the government listens to them.",
+    ],
+    link: "/images/census-hindu-nov29.jpeg",
+  },
+  {
     title: "Self-enumeration for Ph-2 of Census starts",
     source: "Hindustand Times",
     date: "17 November, 2026",
