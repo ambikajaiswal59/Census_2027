@@ -37,10 +37,12 @@ export function normalizeClassConfig(raw) {
   const items = Array.isArray(data) ? data : data.classes || data.data || [];
   const classes = items
     .filter((c) => c && typeof c === "object")
-    .map((c) => ({
+    .map((c, index) => ({
       id: c.class_id ?? c.id,
       min: Number(c.min_value ?? c.min),
       max: Number(c.max_value ?? c.max),
+      // Colour from the backend: on the class itself, or in a `colors` list by position.
+      color: c.color ?? c.colour ?? c.hex ?? data.colors?.[index] ?? null,
     }))
     .filter((c) => Number.isFinite(c.min) && Number.isFinite(c.max))
     .sort((a, b) => a.id - b.id);
@@ -104,12 +106,31 @@ export default function useClassConfig({
       return undefined;
     }
     const controller = new AbortController();
-    setState((s) => ({ ...s, loading: true, error: null }));
+    // Drop the previous answer while the new one loads, so no old classes show.
+    setState((s) => ({
+      ...s,
+      loading: true,
+      error: null,
+      breaks: null,
+      classes: null,
+    }));
 
-    getClassBreaks({ classes: classCount, column, table }, controller.signal)
-      .then((raw) =>
-        setState({ ...normalizeClassConfig(raw), loading: false, error: null }),
-      )
+    getClassBreaks(
+      { classes: classCount, column, layer: table },
+      controller.signal,
+    )
+      .then((raw) => {
+        // The backend answered for another column (or said no): treat it as unsupported.
+        if (raw?.success === false || (raw?.column && raw.column !== column)) {
+          setState({
+            ...FALLBACK,
+            loading: false,
+            error: "No classes for this column",
+          });
+          return;
+        }
+        setState({ ...normalizeClassConfig(raw), loading: false, error: null });
+      })
       .catch((err) => {
         if (err.name === "AbortError") return;
         setState({ ...FALLBACK, loading: false, error: err.message });
@@ -124,11 +145,21 @@ export default function useClassConfig({
   // first and last classes show their real bounds instead of "<" and ">".
   const ranges = useMemo(() => {
     const base = getRangesFromBreaks(state.breaks, classCount, rampId);
+    // No backend classes, or a class without a backend colour: no ranges (nothing old).
     if (!base || !state.classes || state.classes.length !== base.length) {
-      return base;
+      return null;
     }
+    // Colours come from the ramp chosen in "Classes gradation" (getRangesFromBreaks).
     return base.map((range, index) => ({
       ...range,
+      // Numbers the tile server needs to colour the map (first class starts at 0).
+      tileMin: index === 0 ? 0 : state.classes[index].min,
+      // TL rule: only the last class's upper limit is doubled, so the top class covers
+      // the largest states. The legend labels above keep the backend's values.
+      tileMax:
+        index === base.length - 1
+          ? state.classes[index].max * 2
+          : state.classes[index].max,
       // The first class starts at 0, like the other legend ranges.
       label: `${formatIN(index === 0 ? 0 : state.classes[index].min)} – ${formatIN(state.classes[index].max)}`,
     }));

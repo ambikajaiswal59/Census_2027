@@ -102,7 +102,7 @@ export default function ListPanel({
             icon={item.icon}
             variant={variant}
             title={item.title}
-            subtitle={isSource ? `${item.source} · ${item.date}` : item.summary}
+            subtitle={isSource ? ` ${item.date}` : item.summary}
             tagLabel={isSource ? item.source : item.tag}
             onOpen={() => onOpenItem(i)}
           />

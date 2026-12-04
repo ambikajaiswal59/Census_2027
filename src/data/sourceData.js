@@ -1,13 +1,39 @@
 export const sourceData = [
   {
-    title: "OBC groups to boycott census until changes made to caste count method",
+    title: "Door to door enumeration begins in 4 states",
+    source: "Hindustan Times",
+    date: "2 December, 2026",
+    icon: "ti-building-bank",
+    summary:
+      "Census 2027 Phase II (population enumeration) is likely to begin in Delhi on January 10, with self-enumeration first and door-to-door visits by enumerators after that. Officials say the dates are still tentative.",
+    points: [
+      "Door-to-door data collection for the second phase of Census 2027 began on Tuesday in poll-bound Goa, Punjab, Uttar Pradesh and non-snow-bound areas of Uttarakhand.",
+    ],
+    link: "/images/census-hindustantimes-dec2.jpeg",
+  },
+  {
+    title:
+      "Field Operation for Population Enumeration under Phase II of Census 2027 commences in Goa, Punjab, Uttar Pradesh and Non-Snow-Bound Areas of Uttarakhand",
+    source: "PIB",
+    date: "1 December, 2026",
+    icon: "ti-building-bank",
+    summary:
+      "Census 2027 Phase II (population enumeration) is likely to begin in Delhi on January 10, with self-enumeration first and door-to-door visits by enumerators after that. Officials say the dates are still tentative.",
+    points: [
+      "The field operations for Population Enumeration (PE) under Phase II of Census 2027 has commenced in the States of Goa, Punjab, Uttar Pradesh and the non-snow-bound areas of Uttarakhand today, following the conclusion of the 15-day Self-Enumeration period. The field operation will continue till January 4, 2027, followed by a revisional round from January 5 to 9, 2027. The reference date for these States/areas will be 00:00 hours of January 5, 2027.",
+    ],
+    link: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344487&reg=48&lang=2",
+  },
+  {
+    title:
+      "OBC groups to boycott census until changes made to caste count method",
     source: "The Hindu",
     date: "29 November, 2026",
     icon: "ti-building-bank",
     summary:
       "Census 2027 Phase II (population enumeration) is likely to begin in Delhi on January 10, with self-enumeration first and door-to-door visits by enumerators after that. Officials say the dates are still tentative.",
     points: [
-      "OBC associations across India have decided to boycott the ongoing Census 2027 until the government changes how it counts caste. At a rally of thousands at Ramlila Maidan in New Delhi on Saturday, organised by the All India Caste Census Coordination Committee, they objected to the open-column caste method, which they say will create data chaos. They also want a dedicated OBC column, a drop-down list of all castes, a separate count for nomadic and denotified tribes, and removal of the no casteand do not wish to disclose options. They say they will keep boycotting until the government listens to them.",
+      "Other Backward Classes associations across the country on Saturday resolved to boycott the ongoing Census 2027 exercise over the government's decision to use the open-column method for caste enumeration and the absence of a specific OBC column in the forms for the Population Enumeration phase.",
     ],
     link: "/images/census-hindu-nov29.jpeg",
   },

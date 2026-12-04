@@ -193,6 +193,7 @@ export default function MapCard({
   selectedRow = null, // row clicked in the table; the map zooms to it
   onReset, // called by the refresh button, to go back to the default parameter
   onSelect, // called with the area clicked on the map, so the table can follow
+  dataAvailable = true, // false = the backend has no data for this column: show blanks
 }) {
   const containerRef = useRef(null);
   const controlsRef = useRef(null); // zoom / reset functions of the OpenLayers map
@@ -329,7 +330,7 @@ export default function MapCard({
     }
 
     const pick = (key) => {
-      if (!key) return null;
+      if (!key || !dataAvailable) return null;
 
       if (row) {
         const v = row[key];
@@ -372,6 +373,7 @@ export default function MapCard({
     byDistrictKey,
     isDistrict,
     activeParamKey,
+    dataAvailable,
   ]);
 
   function getRow(geo, name) {
@@ -440,7 +442,7 @@ export default function MapCard({
     setTooltip({
       name,
       state: isDistrict ? getGeoStateName(geo) : "",
-      value: getRow(geo, name)?.[activeParamKey] ?? null,
+      value: dataAvailable ? (getRow(geo, name)?.[activeParamKey] ?? null) : null,
       x,
       y,
     });
@@ -464,7 +466,7 @@ export default function MapCard({
     setTooltip({
       name,
       state: isDistrict ? getGeoStateName(geo) : "",
-      value: row?.[activeParamKey] ?? null,
+      value: dataAvailable ? (row?.[activeParamKey] ?? null) : null,
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
     });

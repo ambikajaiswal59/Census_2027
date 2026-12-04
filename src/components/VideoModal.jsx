@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SubscribeForm from "./SubscribeForm.jsx";
+import { SHOW_SUBSCRIBE_BUTTON } from "../config/features.js";
 
 // ─────────────────────────────────────────────────────────────
 // Pop-up window that plays a YouTube video. When the video ends, the same window
@@ -44,7 +45,14 @@ function loadYouTubeApi() {
   return youtubeApiPromise;
 }
 
-export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
+export default function VideoModal({
+  open,
+  onClose,
+  videoId,
+  onSendOtp, // (email) => Promise: sends the OTP
+  onVerifyOtp, // (email, otp) => Promise: checks the OTP
+  onSubscribe, // (details) => Promise: saves the subscriber
+}) {
   const hostRef = useRef(null);
   const [showForm, setShowForm] = useState(false); // subscribe form on the end screen
   const playerRef = useRef(null);
@@ -164,14 +172,19 @@ export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
             <div className="absolute inset-0 overflow-y-auto bg-white p-3 text-center sm:p-4">
               <div className="mx-auto flex min-h-full w-full flex-col items-center justify-center gap-3 sm:gap-4">
               {showForm ? (
-                <SubscribeForm onBack={() => setShowForm(false)} onSubmit={onSubscribe} />
+                <SubscribeForm
+                  onBack={() => setShowForm(false)}
+                  onSendOtp={onSendOtp}
+                  onVerifyOtp={onVerifyOtp}
+                  onSubmit={onSubscribe}
+                />
               ) : (
               <>
               <h3 className="max-w-[90%] text-[15px] font-extrabold leading-snug text-[#0F2A4A] sm:text-xl">
                 {END_HEADING}
               </h3>
 
-              <p className="m-0 text-sm text-[#0F2A4A] sm:text-lg">
+              {/* <p className="m-0 text-sm text-[#0F2A4A] sm:text-lg">
                 Email:{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
@@ -179,9 +192,9 @@ export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
                 >
                   {CONTACT_EMAIL}
                 </a>
-              </p>
+              </p> */}
 
-              <p className="m-0 text-sm text-[#0F2A4A] sm:text-lg">
+              {/* <p className="m-0 text-sm text-[#0F2A4A] sm:text-lg">
                 Connect with Us:{" "}
                 <a
                   href={`tel:+91${CONTACT_PHONE}`}
@@ -189,7 +202,7 @@ export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
                 >
                   {CONTACT_PHONE}
                 </a>
-              </p>
+              </p> */}
 
               <button
                 type="button"
@@ -203,6 +216,7 @@ export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
                 Watch again
               </button>
 
+              {SHOW_SUBSCRIBE_BUTTON && (
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
@@ -211,6 +225,7 @@ export default function VideoModal({ open, onClose, videoId, onSubscribe }) {
                 <i className="ti ti-mail" />
                 Subscribe
               </button>
+              )}
               </>
               )}
               </div>

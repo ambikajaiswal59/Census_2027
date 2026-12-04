@@ -28,7 +28,10 @@ export default function ListRow({
       </div>
 
       <div className="min-w-0">
-        <b className="mb-0.5 block truncate text-[13px] leading-[1.3] text-navy">
+        <b
+          title={title}
+          className="mb-0.5 block truncate text-[13px] leading-[1.3] text-navy"
+        >
           {title}
         </b>
         <span className="block truncate text-[11px] text-muted">

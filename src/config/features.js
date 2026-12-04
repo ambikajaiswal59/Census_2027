@@ -1,5 +1,5 @@
 // Feature switches. Flip a value to true to show a feature, false to hide it.
-
+export const SHOW_SUBSCRIBE_BUTTON = true;
 // ───────────── Home page buttons ─────────────
 
 // "Explore Directory" button in the hero section.
@@ -17,7 +17,7 @@ export const SHOW_SOURCES_MENU = true;
 // Population Dashboard (Census 2011): the /population-dashboard page itself.
 // Hidden until it is complete. For local testing only, use:
 //   export const SHOW_POPULATION_DASHBOARD = import.meta.env.DEV;
-export const SHOW_POPULATION_DASHBOARD = false;
+export const SHOW_POPULATION_DASHBOARD = true;
 
 // ───────────── Content protection (see hooks/useContentProtection.js) ─────────────
 

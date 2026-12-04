@@ -8,6 +8,11 @@ import {
   SHOW_EXPLORE_DIRECTORY,
   SHOW_CENSUS_VIDEO_BUTTON,
 } from "../config/features.js";
+import {
+  sendSubscribeOtp,
+  verifySubscribeOtp,
+  saveSubscriber,
+} from "../api.js";
 
 // The Census 2011 Forerunner video (the contact details shown when it ends are in
 // VideoModal.jsx).
@@ -195,6 +200,9 @@ export default function Hero({ onScrollToCensus, onScrollToDirectory, stats }) {
           open={videoOpen}
           onClose={() => setVideoOpen(false)}
           videoId={CENSUS_VIDEO_ID}
+          onSendOtp={sendSubscribeOtp}
+          onVerifyOtp={verifySubscribeOtp}
+          onSubscribe={saveSubscriber}
         />
       )}
     </section>

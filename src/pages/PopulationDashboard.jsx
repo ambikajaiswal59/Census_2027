@@ -40,9 +40,6 @@ const looseKey = (value) =>
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]/g, "");
 
-// The only column the class-break backend supports for now (POST get_class_breaks).
-const API_BREAKS_COLUMN = "total_population";
-
 // Field the map and legend read when an uploaded dataset is the active choice.
 const UPLOAD_VALUE_KEY = "__upload";
 
@@ -79,16 +76,18 @@ export default function PopulationDashboard() {
   const [classCount, setClassCount] = useState(DEFAULT_CLASSIFICATION);
   const [rampId, setRampId] = useState(DEFAULT_RAMP_ID);
 
-  // Class cut-offs from the backend. Only for the Population column at State / UT
-  // level; every other choice keeps using the page's own ranges. `apiRanges` is
-  // null until the backend answers (or if it fails), and then the page's own
-  // ranges are used, so the dashboard never breaks.
+  // Class cut-offs from the backend. The class count and the level (State / UT or
+  // District) are sent each time they change. Only the Population column is sent;
+  // every other choice keeps using the page's own ranges. `apiRanges` is null until
+  // the backend answers (or if it fails), so the dashboard never breaks.
+  // Every selected parameter is sent to the backend. If it has no classes for that
+  // column, the hook returns no ranges and the legend and map stay blank.
   const { ranges: apiRanges } = useClassConfig({
-    table: "states",
-    column: API_BREAKS_COLUMN,
+    table: level === "District" ? "districts" : "states",
+    column: activeParam ?? "",
     classCount,
     rampId,
-    enabled: activeParam === API_BREAKS_COLUMN && level === levelOptions[0],
+    enabled: Boolean(activeParam),
   });
 
   const stateData = getStateData();
@@ -251,8 +250,9 @@ export default function PopulationDashboard() {
         rampId,
       );
 
-  // The legend and the map both read `ranges`, so they always agree.
-  const ranges = apiRanges ?? localRanges;
+  // Population uses only the backend's classes (no local fallback): with no answer the
+  // legend and map show nothing. Uploaded data keeps its own classes.
+  const ranges = uploadedColumn ? localRanges : (apiRanges ?? []);
 
   const visibleRangeIds = ranges.map((range) => range.id);
 
@@ -341,6 +341,7 @@ export default function PopulationDashboard() {
               rampId={rampId}
               visibleRangeIds={visibleRangeIds}
               selectedRow={selectedRow}
+              dataAvailable={ranges.length > 0}
               onReset={handleMapReset}
               onSelect={handleMapSelect}
             />

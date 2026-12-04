@@ -11,6 +11,9 @@ import Footer from "../components/Footer.jsx";
 import AnnouncementTicker from "../components/AnnouncementTicker.jsx";
 import useNationalStats from "../hooks/useNationalStats.js";
 
+const isImageLink = (url = "") =>
+  /\.(png|jpe?g|gif|webp|svg)$/i.test(url.split("?")[0]);
+
 export default function Home() {
   const { stats: nationalStats } = useNationalStats();
   const lastSync = nationalStats?.created_at
@@ -20,7 +23,16 @@ export default function Home() {
         year: "numeric",
       })
     : "—";
-  const [activeItem, setActiveItem] = useState(null);
+  const [
+    activeItem, setActiveItem] = useState(null);
+
+  // Source arrows: newspaper cuttings open in the image viewer, other links open in a new tab.
+  function openSource(index) {
+    const link = sourceData[index]?.link;
+    if (!link) return;
+    if (isImageLink(link)) setActiveItem({ type: "source", index });
+    else window.open(link, "_blank", "noopener,noreferrer");
+  }
   const censusHeadRef = useRef(null);
   const directoryHeadRef = useRef(null);
   const { data: stats, loading: statsLoading, error: statsError } = useStats();
@@ -149,7 +161,7 @@ export default function Home() {
               countLabel={`${sourceData.length} ${sourceData.length === 1 ? "update" : "updates"}`}
               items={sourceData}
               variant="source"
-              onOpenItem={(i) => setActiveItem({ type: "source", index: i })}
+              onOpenItem={openSource}
             />
           </section>
 
